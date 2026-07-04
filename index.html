@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Пушкин — Pushkin Cafe & Bakery. A taste of tradition, made with love. Russian & European cuisine, smokehouse & bakery in the heart of Ishwardi, Pabna." />
+<title>Пушкин · Pushkin Cafe &amp; Bakery</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   ПУШКИН · PUSHKIN CAFE & BAKERY
+   Palette: navy #093C5D · steel #3B7597 · aqua #6FD1D7 · mint #5DF8D8
+   ============================================================ */
+:root{
+  --navy:#0a3a58;
+  --navy-2:#072c44;
+  --navy-3:#05202f;
+  --steel:#3B7597;
+  --teal:#57c5cd;
+  --teal-2:#6FD1D7;
+  --mint:#7fe6d6;
+  --mint-2:#5DF8D8;
+  --icebg:#d9f1f1;
+  --cream:#f4efe6;
+  --paper:#fbf8f2;
+  --card:#ffffff;
+  --ink:#123243;
+  --ink-2:#0a2c3d;
+  --muted:#6a7f8a;
+  --line:#e6ded1;
+  --shadow-s:0 8px 24px -12px rgba(10,44,66,.22);
+  --shadow:0 26px 60px -26px rgba(10,44,66,.35);
+  --r:20px;
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.serif{font-family:'Playfair Display',serif}
+
+/* headings / ornaments */
+.eyebrow{font-family:'Great Vibes',cursive;font-size:clamp(1.7rem,3.4vw,2.3rem);color:var(--teal);line-height:1}
+h2.title{font-family:'Playfair Display',serif;font-weight:700;color:var(--ink-2);
+  font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.12;letter-spacing:.2px}
+.center{text-align:center}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px}
+.orn span{height:1px;width:52px;background:linear-gradient(90deg,transparent,var(--teal))}
+.orn span:last-child{background:linear-gradient(90deg,var(--teal),transparent)}
+.orn i{color:var(--teal);font-style:normal;font-size:.9rem;transform:rotate(45deg);display:inline-block}
+.section{padding:clamp(56px,8vw,96px) 0}
+.lead{color:var(--muted);max-width:560px}
+
+/* reveal fallback */
+.reveal{opacity:0;transform:translateY(30px)}
+.js-off .reveal{opacity:1;transform:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:100px;font-weight:600;
+  font-size:.9rem;cursor:pointer;border:1.5px solid transparent;transition:transform .3s var(--ease),box-shadow .3s,background .3s,color .3s;white-space:nowrap}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--mint));color:#06333c;box-shadow:0 12px 26px -12px rgba(87,197,205,.7)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(87,197,205,.85)}
+.btn-outline{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.btn-outline:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{transform:translateY(-3px);background:var(--navy-2)}
+
+/* progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--steel),var(--teal),var(--mint));z-index:300}
+
+/* ---------------- NAV ---------------- */
+header{position:fixed;inset:0 0 auto 0;z-index:200;transition:all .4s var(--ease)}
+header.scrolled{background:rgba(7,44,68,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 34px -18px rgba(0,0,0,.6)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:contain;padding:4px;
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+.brand b{font-family:'Playfair Display',serif;color:#fff;font-size:1.15rem;font-weight:700;line-height:1.05;display:block}
+.brand span{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--teal-2);font-weight:600}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:.9rem;font-weight:500;color:rgba(255,255,255,.82);position:relative;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-7px;height:2px;width:0;background:var(--mint);transition:width .35s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a.active::after,.nav-links a:hover::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px;z-index:210}
+.hamburger span{width:24px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:190;background:rgba(5,32,47,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .4s}
+.mnav.open{opacity:1;pointer-events:auto}
+.mnav a{font-family:'Playfair Display',serif;font-size:1.6rem;color:#fff}
+.mnav a:hover{color:var(--mint)}
+
+/* ---------------- HERO ---------------- */
+.hero{position:relative;background:var(--navy-2);color:#fff;overflow:hidden;padding:150px 0 190px}
+.hero-photo{position:absolute;inset:0;z-index:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,var(--navy-2) 30%,rgba(7,44,68,.86) 48%,rgba(7,44,68,.55) 72%,rgba(7,44,68,.35))}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero-welcome{font-family:'Great Vibes',cursive;font-size:clamp(1.9rem,4vw,2.7rem);color:var(--mint-2);margin-bottom:2px}
+.hero h1{font-family:'Playfair Display',serif;font-weight:700;line-height:1.02;letter-spacing:.5px;margin-bottom:18px}
+.hero h1 .ru{display:block;font-size:clamp(2.7rem,7vw,4.6rem)}
+.hero h1 .en{display:block;font-size:clamp(1.4rem,3.4vw,2.3rem);font-weight:600;color:#eaf6f7;margin-top:4px}
+.hero .sub{color:rgba(233,244,247,.86);font-size:clamp(1rem,1.6vw,1.12rem);max-width:440px;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-badge{display:flex;justify-content:center;align-items:center}
+.logo-disc{position:relative;width:min(340px,72vw);aspect-ratio:1;border-radius:50%;background:#fdfbf6;
+  display:grid;place-items:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 12px rgba(255,255,255,.10);}
+.logo-disc::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.35);animation:spin 26s linear infinite}
+.logo-disc img{width:74%;height:74%;object-fit:contain}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* wave */
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;z-index:2;line-height:0}
+.hero-wave svg{width:100%;height:auto;display:block}
+
+/* ---------------- FEATURES STRIP ---------------- */
+.features{margin-top:-96px;position:relative;z-index:5}
+.features-card{background:var(--paper);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:repeat(5,1fr);overflow:hidden}
+.feat{padding:34px 20px;text-align:center;position:relative;transition:background .35s}
+.feat + .feat::before{content:"";position:absolute;left:0;top:22%;height:56%;width:1px;background:var(--line)}
+.feat:hover{background:#fff}
+.feat .fico{width:58px;height:58px;margin:0 auto 14px;border-radius:16px;display:grid;place-items:center;
+  background:var(--icebg);color:var(--navy);transition:transform .35s var(--ease)}
+.feat:hover .fico{transform:translateY(-4px) scale(1.06)}
+.fico svg{width:30px;height:30px}
+.feat h4{font-family:'Playfair Display',serif;font-size:1.12rem;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.feat p{font-size:.8rem;color:var(--muted);line-height:1.45}
+
+/* ---------------- CATEGORIES ---------------- */
+.cat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:44px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 14px;text-align:center;
+  cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cat:hover{transform:translateY(-8px);box-shadow:var(--shadow-s);border-color:var(--teal-2)}
+.cat .cico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;
+  background:var(--icebg);color:var(--navy);transition:transform .35s var(--ease),background .35s,color .35s}
+.cat:hover .cico{transform:scale(1.08);background:var(--teal);color:#fff}
+.cico svg{width:30px;height:30px}
+.cat h5{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--ink-2);line-height:1.2}
+.cat h5 small{display:block;font-family:'Manrope';font-weight:500;font-size:.72rem;color:var(--muted);margin-top:2px}
+.cat .view{margin-top:auto;font-size:.78rem;font-weight:700;color:var(--teal);display:inline-flex;align-items:center;gap:5px}
+.cat:hover .view{gap:9px}
+
+/* ---------------- SPECIALS CAROUSEL ---------------- */
+.specials{background:linear-gradient(180deg,var(--cream),var(--paper))}
+.caro-wrap{position:relative;margin-top:40px}
+.caro{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;scrollbar-width:none}
+.caro::-webkit-scrollbar{display:none}
+.spec{flex:0 0 clamp(240px,80vw,268px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow-s);transition:transform .35s var(--ease),box-shadow .35s}
+.spec:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.spec .img{height:170px;position:relative;background-size:cover;background-position:center;background-repeat:no-repeat}
+.spec .img::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.28))}
+.spec .price{position:absolute;top:12px;right:12px;background:linear-gradient(135deg,var(--teal),var(--mint));color:#06333c;
+  font-weight:800;font-size:.82rem;padding:6px 12px;border-radius:100px;box-shadow:0 6px 16px -6px rgba(0,0,0,.3)}
+.spec .body{padding:16px 18px 20px}
+.spec h5{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:700;color:var(--ink-2);margin-bottom:4px}
+.spec p{font-size:.82rem;color:var(--muted);line-height:1.45;min-height:34px}
+.spec .gm{display:inline-block;margin-top:10px;font-size:.72rem;font-weight:600;color:var(--teal);background:var(--icebg);padding:3px 10px;border-radius:100px}
+.caro-btn{position:absolute;top:38%;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  display:grid;place-items:center;cursor:pointer;color:var(--navy);box-shadow:var(--shadow-s);transition:.3s;z-index:3}
+.caro-btn:hover{background:var(--teal);color:#fff;border-color:transparent}
+.caro-btn.prev{left:-8px}.caro-btn.next{right:-8px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:.3s}
+.dots i.on{width:24px;border-radius:5px;background:var(--teal)}
+
+/* ---------------- FULL MENU ---------------- */
+.menu-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:36px 0 34px}
+.mtab{padding:11px 20px;border-radius:100px;border:1px solid var(--line);background:#fff;color:var(--muted);
+  font-weight:600;font-size:.85rem;cursor:pointer;transition:.3s var(--ease)}
+.mtab:hover{color:var(--ink-2);border-color:var(--teal-2)}
+.mtab.active{background:linear-gradient(135deg,var(--teal),var(--mint));color:#06333c;border-color:transparent;box-shadow:0 10px 22px -12px rgba(87,197,205,.7)}
+.mpanel{display:none}
+.mpanel.show{display:block;animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.item{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:18px 20px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;position:relative}
+.item:hover{transform:translateY(-3px);box-shadow:var(--shadow-s);border-color:var(--teal-2)}
+.item .info{min-width:0}
+.item h6{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:700;color:var(--ink-2);line-height:1.18}
+.item .en{font-size:.8rem;color:var(--teal);font-weight:600;margin:2px 0 4px}
+.item .desc{font-size:.78rem;color:var(--muted);line-height:1.45}
+.item .pr{text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.item .pr b{font-size:1rem;color:var(--navy);font-weight:800;white-space:nowrap}
+.item .pr small{font-size:.68rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:.68rem;font-weight:600;color:var(--navy);background:var(--icebg);padding:3px 9px;border-radius:100px}
+.mnote{max-width:720px;margin:0 auto 26px;text-align:center;font-size:.85rem;color:var(--muted);
+  background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px 18px}
+.tag{display:inline-block;margin-top:8px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 9px;border-radius:100px;background:var(--navy);color:#eafbff}
+
+/* ---------------- ABOUT + REVIEWS ---------------- */
+.ar-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:stretch}
+.about{background:linear-gradient(155deg,var(--navy),var(--navy-3));color:#fff;border-radius:24px;padding:clamp(28px,4vw,44px);position:relative;overflow:hidden}
+.about::after{content:"";position:absolute;right:-40px;bottom:-40px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle,rgba(111,209,215,.16),transparent 70%)}
+.about .eyebrow{color:var(--mint-2)}
+.about h3{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin:4px 0 8px;line-height:1.15}
+.about .orn{justify-content:flex-start}
+.about p{color:rgba(224,240,244,.82);font-size:.92rem;margin-bottom:22px;position:relative;z-index:2}
+.about-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-bottom:26px;position:relative;z-index:2}
+.about-feats div{display:flex;align-items:center;gap:10px;font-size:.9rem;color:#eaf6f7}
+.about-feats .tick{width:30px;height:30px;flex-shrink:0;border-radius:9px;display:grid;place-items:center;background:rgba(111,209,215,.16);color:var(--mint-2)}
+.reviews{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,4vw,42px);box-shadow:var(--shadow-s)}
+.reviews .eyebrow,.reviews h3{text-align:center}
+.reviews h3{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;color:var(--ink-2)}
+.review{display:flex;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.review:last-of-type{border-bottom:0}
+.avatar{width:52px;height:52px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#06333c;
+  font-family:'Playfair Display',serif;font-size:1.3rem;background:linear-gradient(135deg,var(--teal),var(--mint))}
+.review .rhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.review .rhead b{color:var(--ink-2)}
+.review .stars{color:#f0a92c;font-size:.82rem;letter-spacing:1px}
+.review .time{font-size:.76rem;color:var(--muted)}
+.review .meal{font-size:.66rem;font-weight:700;color:var(--navy);border:1px solid var(--line);border-radius:100px;padding:2px 9px}
+.review q{display:block;margin-top:7px;font-style:italic;color:#33505d;font-size:.95rem}
+.reviews .btn{margin:20px auto 0;display:flex;width:fit-content}
+
+/* ---------------- LOCATION ---------------- */
+.loc-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-s);
+  display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden}
+.loc-info{padding:clamp(28px,4vw,44px)}
+.loc-info .eyebrow{margin-bottom:2px}
+.loc-info h3{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:var(--ink-2);margin-bottom:22px}
+.loc-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.loc-row .lico{width:42px;height:42px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;background:var(--icebg);color:var(--navy)}
+.loc-row .v{font-size:.94rem;color:var(--ink);font-weight:500}
+.loc-row .v small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
+.socials{display:flex;gap:12px;margin-top:24px}
+.socials a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;transition:.3s var(--ease)}
+.socials a:hover{transform:translateY(-4px);background:var(--teal);color:#06333c}
+.socials svg{width:20px;height:20px}
+.loc-map{min-height:380px;position:relative}
+.loc-map iframe{width:100%;height:100%;min-height:380px;border:0}
+
+/* ---------------- FOOTER ---------------- */
+footer{background:linear-gradient(180deg,var(--navy-2),var(--navy-3));color:#cfe2ea;margin-top:clamp(50px,8vw,90px)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:36px;padding:56px 0 34px}
+.foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.foot-brand .mark{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:contain;padding:5px}
+.foot-brand b{font-family:'Playfair Display',serif;color:#fff;font-size:1.15rem;display:block;line-height:1.1}
+.foot-brand span{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--teal-2);font-weight:600}
+.foot-col p{font-size:.88rem;color:#a9c4d1;max-width:300px}
+.foot-col p.ru{font-style:italic;margin-top:8px;color:#8fb0bf}
+.foot-col h6{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-2);margin-bottom:16px;font-weight:700}
+.foot-col a{display:flex;align-items:flex-start;gap:8px;color:#a9c4d1;font-size:.88rem;margin-bottom:11px;transition:color .3s,transform .3s}
+.foot-col a:hover{color:#fff;transform:translateX(3px)}
+.foot-col a svg{width:15px;height:15px;margin-top:3px;flex-shrink:0;color:var(--teal-2)}
+.foot-bottom{background:var(--mint-2);color:#06333c}
+.foot-bottom .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:15px;padding-bottom:15px;font-size:.82rem;font-weight:600}
+.dev-credit{display:inline-flex;align-items:center;gap:6px}
+.dev-credit .heart{display:inline-block}
+.dev-credit b{color:#06333c;font-weight:800}
+.mailbtn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;
+  background:var(--navy);color:#fff;margin-left:2px;transition:transform .3s var(--ease),background .3s}
+.mailbtn:hover{transform:translateY(-2px) scale(1.06);background:var(--navy-2)}
+.mailbtn svg{width:15px;height:15px}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width:1040px){
+  .cat-grid{grid-template-columns:repeat(4,1fr)}
+  .features-card{grid-template-columns:repeat(3,1fr)}
+  .feat:nth-child(3)::before,.feat:nth-child(4)::before{display:none}
+}
+@media(max-width:900px){
+  .hero{padding:130px 0 150px}
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:30px}
+  .hero .sub{margin-left:auto;margin-right:auto}
+  .hero-cta{justify-content:center}
+  .hero-badge{order:-1}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(7,44,68,.72),rgba(7,44,68,.9))}
+  .ar-grid{grid-template-columns:1fr}
+  .loc-card{grid-template-columns:1fr}
+  .loc-map{min-height:320px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .features-card{grid-template-columns:1fr 1fr}
+  .feat::before{display:none!important}
+  .feat + .feat{border-top:1px solid var(--line)}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .mgrid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media(max-width:440px){
+  .wrap{padding:0 16px}
+  .cat-grid{grid-template-columns:1fr}
+  .features-card{grid-template-columns:1fr}
+  .about-feats{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .logo-disc::before{animation:none}
+}
+</style>
+</head>
+<body class="js-off">
+
+<div id="progress"></div>
+
+<!-- ============ NAV ============ -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="assets/logo.png" alt="Pushkin logo" class="mark" />
+      <span><b>Пушкин</b><span>Cafe &amp; Bakery</span></span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#top" class="active">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#specials">Gallery</a>
+      <a href="#location">Contact</a>
+    </nav>
+    <a href="tel:01313721875" class="btn btn-primary" style="display:inline-flex">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 3v3m10-3v3M5 6h14a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"/></svg>
+      Book a Table
+    </a>
+    <button class="hamburger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav">
+  <a href="#top">Home</a>
+  <a href="#menu">Menu</a>
+  <a href="#about">About Us</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#specials">Gallery</a>
+  <a href="#location">Contact</a>
+  <a href="tel:01313721875" class="btn btn-primary">Book a Table</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-photo"><img src="assets/interior.jpg" alt="Pushkin Cafe interior" /></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="hero-welcome reveal" data-hero>Добро пожаловать в</div>
+      <h1 class="reveal" data-hero><span class="ru">Пушкин –</span><span class="en">Pushkin Cafe &amp; Bakery</span></h1>
+      <p class="sub reveal" data-hero>A taste of tradition, made with love. Russian &amp; European cuisine in the heart of Ishwardi.</p>
+      <div class="hero-cta reveal" data-hero>
+        <a href="#menu" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3v18M4 3h9a4 4 0 010 8H4m14-8v18"/></svg>
+          Explore Menu
+        </a>
+        <a href="#location" class="btn btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 1114 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Our Location
+        </a>
+      </div>
+    </div>
+    <div class="hero-badge reveal" data-hero>
+      <div class="logo-disc"><img src="assets/logo.png" alt="Пушкин — Pushkin Cafe & Bakery emblem" /></div>
+    </div>
+  </div>
+  <div class="hero-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="#f4efe6" d="M0,64 C240,110 480,110 720,80 C960,50 1200,20 1440,54 L1440,110 L0,110 Z"></path></svg>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<div class="wrap features">
+  <div class="features-card reveal">
+    <div class="feat"><div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17h17M4.5 17a7.5 7.5 0 0 1 15 0M12 6.5V5m-1.2 0h2.4"/></svg></div><h4>Delicious Food</h4><p>Authentic Russian &amp; European dishes</p></div>
+    <div class="feat"><div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.5a8 8 0 0 1 16 0H4z"/><path d="M8.5 14l1-3m2.5 3v-3m2.5 3l1-3"/></svg></div><h4>Fresh Bakery</h4><p>Baked daily with premium ingredients</p></div>
+    <div class="feat"><div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8.5A2.5 2.5 0 0 1 7.5 6h9A2.5 2.5 0 0 1 19 8.5V11"/><path d="M4 11a2 2 0 0 0-2 2v4h20v-4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1H6v-1a2 2 0 0 0-2-2z"/><path d="M6 17v2m12-2v2"/></svg></div><h4>Cozy Ambience</h4><p>Warm, welcoming &amp; perfect for everyone</p></div>
+    <div class="feat"><div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 19a5.5 5.5 0 0 0-3-4.9"/></svg></div><h4>Great for All</h4><p>Family, friends &amp; corporate gatherings</p></div>
+    <div class="feat"><div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9.5 13.2L8 21l4-2.3L16 21l-1.5-7.8"/></svg></div><h4>Quality Assured</h4><p>Hygienic, fresh &amp; halal-friendly</p></div>
+  </div>
+</div>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section" id="categories">
+  <div class="wrap center">
+    <div class="eyebrow reveal">Our Menu</div>
+    <h2 class="title reveal">Explore Our Categories</h2>
+    <div class="orn reveal"><span></span><i>✦</i><span></span></div>
+    <div class="cat-grid">
+      <div class="cat reveal" data-go="soups"><div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5h18a9 9 0 0 1-18 0z"/><path d="M7.5 7.5c0-1 1-1.3 1-2.3M12 7.5c0-1 1-1.3 1-2.3M16.5 7.5c0-1 1-1.3 1-2.3"/></svg></div><h5>Soups<small>Супы</small></h5><span class="view">View Menu →</span></div>
+      <div class="cat reveal" data-go="salads"><div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5h18a9 9 0 0 1-18 0z"/><path d="M13 12c0-3.5 2.5-6 6-6-.3 3.3-2.3 5.7-6 6zM11 12c0-2.7-2-4.7-5-5 .3 2.7 2 4.7 5 5z"/></svg></div><h5>Salads<small>Салаты</small></h5><span class="view">View Menu →</span></div>
+      <div class="cat reveal" data-go="mains"><div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v6a2 2 0 0 0 4 0V3M9 11v10M16.5 3c-1.4 0-2.3 2.2-2.3 5s.9 3.8 2.3 3.8m0-8.8V21"/></svg></div><h5>Main Dishes<small>Основное блюдо</small></h5><span class="view">View Menu →</span></div>
+      <div class="cat reveal" data-go="seafood"><div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c3.5-5.5 10.5-5.5 14 0-3.5 5.5-10.5 5.5-14 0z"/><path d="M18 12c.9-.7 2-1.1 3.2-1.1-.5 1.1-.5 1.1 0 2.2-1.2 0-2.3-.4-3.2-1.1z"/><circle cx="9" cy="10.8" r=".8" fill="currentColor" stroke="none"/></svg></div><h5>Seafood<small>Морепродукты</small></h5><span class="view">View Menu →</span></div>
+      <div class="cat reveal" data-go="smoke"><div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.8 3.8 5.5 5.8 5.5 9.5A5.5 5.5 0 0 1 6.5 12.5c0-1.7.8-2.8 1.8-3.7-.2 1.9 1 2.9 1.9 3C9.3 8.7 11 6 12 3z"/></svg></div><h5>Smokehouse<small>Копчёное меню</small></h5><span class="view">View Menu →</span></div>
+      <div class="cat reveal" data-go="drinks"><div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5z"/><path d="M17 9.5h2a2 2 0 0 1 0 4h-1"/><path d="M7 3.5c.4.8 0 1.5 0 2.3M10.5 3.5c.4.8 0 1.5 0 2.3"/></svg></div><h5>Beverages<small>Напитки</small></h5><span class="view">View Menu →</span></div>
+      <div class="cat reveal" data-go="drinks"><div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5a8 8 0 0 1 16 0H4z"/><path d="M8 13l1-3.5m3 3.5v-3.5m3 3.5l1-3.5"/></svg></div><h5>Bakery &amp; More<small>Выпечка</small></h5><span class="view">View Menu →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPECIALS CAROUSEL ============ -->
+<section class="section specials" id="specials">
+  <div class="wrap center">
+    <div class="eyebrow reveal">Chef's Specials</div>
+    <h2 class="title reveal">Today's Highlights</h2>
+    <div class="orn reveal"><span></span><i>✦</i><span></span></div>
+  </div>
+  <div class="wrap caro-wrap reveal">
+    <button class="caro-btn prev" id="caroPrev" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="caro" id="caro">
+      <div class="spec"><div class="img" style="background-image:url('https://loremflickr.com/640/480/seafood,soup/all?lock=21'),linear-gradient(140deg,#f0b57e,#c96f3d)"><span class="price">৳690</span></div><div class="body"><h5>Seafood Soup</h5><p>Prawn, Squid, Salmon, Octopus</p><span class="gm">350 gm</span></div></div>
+      <div class="spec"><div class="img" style="background-image:url('https://loremflickr.com/640/480/fettuccine,pasta/all?lock=22'),linear-gradient(140deg,#f2d484,#c9a24a)"><span class="price">৳690</span></div><div class="body"><h5>Fettuccine Pasta</h5><p>Chicken, Mushroom, Mozzarella-Parmesan</p><span class="gm">Main</span></div></div>
+      <div class="spec"><div class="img" style="background-image:url('https://loremflickr.com/640/480/bbq,ribs/all?lock=23'),linear-gradient(140deg,#a05a34,#5f2f1b)"><span class="price">৳1190</span></div><div class="body"><h5>Beef Ribs</h5><p>Smoked to perfection with baked potatoes</p><span class="gm">400 gm</span></div></div>
+      <div class="spec"><div class="img" style="background-image:url('https://loremflickr.com/640/480/shrimp,seafood/all?lock=24'),linear-gradient(140deg,#f0a088,#cc5c45)"><span class="price">৳790</span></div><div class="body"><h5>Baked Shrimp &amp; Squid</h5><p>With Parmesan &amp; herbs</p><span class="gm">350 gm</span></div></div>
+      <div class="spec"><div class="img" style="background-image:url('https://loremflickr.com/640/480/burger/all?lock=25'),linear-gradient(140deg,#d69a5c,#84512a)"><span class="price">৳790</span></div><div class="body"><h5>Ciabatta Burger</h5><p>Smoked Beef, Cheese, Fries &amp; Pickles</p><span class="gm">Main</span></div></div>
+      <div class="spec"><div class="img" style="background-image:url('https://loremflickr.com/640/480/greek,salad/all?lock=26'),linear-gradient(140deg,#8ec6a0,#4b8f6a)"><span class="price">৳690</span></div><div class="body"><h5>Greek Salad</h5><p>Cucumber, Tomato, Olives &amp; Goat Cheese</p><span class="gm">350 gm</span></div></div>
+      <div class="spec"><div class="img" style="background-image:url('https://loremflickr.com/640/480/grilled,fish/all?lock=27'),linear-gradient(140deg,#7fb7d6,#3f7fa8)"><span class="price">৳1290</span></div><div class="body"><h5>Grilled Seafood</h5><p>Prawn, Squid, Octopus, Fish &amp; Basmati</p><span class="gm">500 gm</span></div></div>
+    </div>
+    <button class="caro-btn next" id="caroNext" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- ============ FULL MENU ============ -->
+<section class="section" id="menu">
+  <div class="wrap center">
+    <div class="eyebrow reveal">The Full Menu</div>
+    <h2 class="title reveal">Every Dish, Every Detail</h2>
+    <div class="orn reveal"><span></span><i>✦</i><span></span></div>
+    <div class="menu-tabs reveal" id="mtabs">
+      <button class="mtab active" data-tab="soups">Soups</button>
+      <button class="mtab" data-tab="salads">Salads</button>
+      <button class="mtab" data-tab="mains">Main Dishes</button>
+      <button class="mtab" data-tab="seafood">Seafood &amp; Sides</button>
+      <button class="mtab" data-tab="smoke">Smokehouse</button>
+      <button class="mtab" data-tab="drinks">Beverages</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- SOUPS -->
+    <div class="mpanel show" data-panel="soups">
+      <div class="mgrid">
+        <div class="item reveal"><div class="info"><h6>Суп дня</h6><div class="en">Soup of the day</div><div class="desc">Borsch · Meat Solyanka · Ukha and others.</div></div><div class="pr"><b>৳390</b><small>350 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Грибной Крем-суп</h6><div class="en">Mushroom Cream Soup</div><div class="desc">Velvety cream of mushroom.</div></div><div class="pr"><b>৳490</b><small>300 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Французский Луковый суп</h6><div class="en">French Onion Soup</div><div class="desc">With smoked meat &amp; melted cheese.</div></div><div class="pr"><b>৳490</b><small>350 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Суп из Морепродуктов</h6><div class="en">Seafood Soup</div><div class="desc">Prawn, squid, salmon &amp; octopus.<span class="tag">Chef's pick</span></div></div><div class="pr"><b>৳690</b><small>350 gm</small></div></div>
+      </div>
+    </div>
+
+    <!-- SALADS -->
+    <div class="mpanel" data-panel="salads">
+      <div class="mgrid">
+        <div class="item reveal"><div class="info"><h6>Греческий Салат</h6><div class="en">Greek Vegetable Salad</div><div class="desc">Cucumber, tomato, bell pepper, olives, onion, Greek dressing, topped with goat cheese.</div></div><div class="pr"><b>৳690</b><small>350 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Итальянский Салат</h6><div class="en">Italian Prawn &amp; Chicken</div><div class="desc">With Caesar dressing.</div></div><div class="pr"><b>৳490</b><small>300 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Мимоза а-ля Пушкин</h6><div class="en">Mimosa à la Pushkin</div><div class="desc">Crab stick &amp; salmon layered salad.<span class="tag">Signature</span></div></div><div class="pr"><b>৳590</b><small>250 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Салат из Морепродуктов</h6><div class="en">Seafood Salad</div><div class="desc">Prawn, squid, salmon, crab stick &amp; seaweed with Nishiki rice.</div></div><div class="pr"><b>৳690</b><small>300 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Капрезе с Креветками</h6><div class="en">Caprese with Prawn Pesto</div><div class="desc">Mozzarella, tomato &amp; prawn pesto.</div></div><div class="pr"><b>৳690</b><small>350 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Лосось на Блинах</h6><div class="en">Salmon on Bliny</div><div class="desc">Lightly salted salmon with butter on bliny.<span class="tag">Premium</span></div></div><div class="pr"><b>৳890</b><small>150 gm</small></div></div>
+      </div>
+    </div>
+
+    <!-- MAINS -->
+    <div class="mpanel" data-panel="mains">
+      <div class="mgrid">
+        <div class="item reveal"><div class="info"><h6>Ящик</h6><div class="en">The Box</div><div class="desc">Fried eggs with smoked sausages, chicken &amp; roast beef.</div></div><div class="pr"><b>৳690</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Картофель Жареный</h6><div class="en">Pan-fried Potatoes</div><div class="desc">Mushrooms, smoked chicken, beef &amp; sausage on a skillet.</div></div><div class="pr"><b>৳590</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Грибной Жульен</h6><div class="en">Mushroom Julienne</div><div class="desc">Baked with cream &amp; cheese.</div></div><div class="pr"><b>৳490</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Жаренные Грибы с Чесноком</h6><div class="en">Garlic Mushroom Fry</div></div><div class="pr"><b>৳390</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Узбекские Манты</h6><div class="en">Uzbek Manti</div><div class="desc">Steamed dumplings with sour cream.</div></div><div class="pr"><b>৳590</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Грузинские Хинкали</h6><div class="en">Georgian Khinkali</div><div class="desc">With sour cream.</div></div><div class="pr"><b>৳590</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Любимые Пельмени Пушкина</h6><div class="en">Pushkin's Pelmeni</div><div class="desc">Dumpling soup with borsch &amp; heavy cream.<span class="tag">Favourite</span></div></div><div class="pr"><b>৳490</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Котлета по-Киевски</h6><div class="en">Cutlet à la Kiev</div><div class="desc">With mashed potato.</div></div><div class="pr"><b>৳690</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Куриная Грудка по-Монастырски</h6><div class="en">Chicken Monastic Style</div><div class="desc">Baked with mushrooms, cheese &amp; mashed potato.</div></div><div class="pr"><b>৳690</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Феттучини паста</h6><div class="en">Fettuccine Pasta</div><div class="desc">Chicken, mushroom &amp; mozzarella-parmesan sauce.</div></div><div class="pr"><b>৳690</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Запеченные Пенне</h6><div class="en">Baked Penne Pasta</div><div class="desc">Prawn &amp; mushroom.</div></div><div class="pr"><b>৳790</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Мясная Лазанья</h6><div class="en">Meat Lasagna</div></div><div class="pr"><b>৳690</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Турецкий Бифштекс</h6><div class="en">Turkish Beefsteak</div><div class="desc">Grilled tomatoes, eggplant &amp; bell pepper.</div></div><div class="pr"><b>৳890</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Шаурма-Папа Roma</h6><div class="en">Shawarma Papa Roma</div><div class="desc">Lavash, beef, chicken, sausage, fries, pickles &amp; garlic sauce.</div></div><div class="pr"><b>৳590</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Чиабата Бургер</h6><div class="en">Ciabatta Burger</div><div class="desc">Smoked beef, cheese, fries &amp; pickles.</div></div><div class="pr"><b>৳790</b></div></div>
+      </div>
+    </div>
+
+    <!-- SEAFOOD & SIDES -->
+    <div class="mpanel" data-panel="seafood">
+      <div class="mgrid">
+        <div class="item reveal"><div class="info"><h6>Темпура</h6><div class="en">Prawn, Squid &amp; Fish Tempura</div></div><div class="pr"><b>৳690</b><small>350 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Креветки и Кальмары с Пармезаном</h6><div class="en">Baked Shrimp &amp; Squid</div><div class="desc">With parmesan.<span class="tag">Chef's pick</span></div></div><div class="pr"><b>৳790</b><small>350 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Филе Морского Окуня</h6><div class="en">Sea Bass Fillet</div><div class="desc">Lemon-butter sauce with mashed potato.</div></div><div class="pr"><b>৳990</b><small>500 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Стейк из Испанской Макрели</h6><div class="en">Spanish Mackerel Steak</div><div class="desc">Lemon-butter sauce &amp; basil rice.</div></div><div class="pr"><b>৳990</b><small>450 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Морепродукты на гриле</h6><div class="en">Grilled Seafood Platter</div><div class="desc">Prawn, squid, octopus, fish with basmati rice.</div></div><div class="pr"><b>৳1290</b><small>500 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Картофельное пюре</h6><div class="en">Mashed Potatoes</div></div><div class="pr"><b>৳1290</b><small>300 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Овощи Сотэ</h6><div class="en">Sautéed Vegetables</div></div><div class="pr"><b>৳1290</b><small>350 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Картофель-френч Фри</h6><div class="en">French Fries</div></div><div class="pr"><b>৳1490</b><small>350 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Рис Басмати на пару</h6><div class="en">Steamed Basmati Rice</div></div><div class="pr"><b>৳2190</b><small>500 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Узбекский Нан</h6><div class="en">Uzbek Nan</div></div><div class="pr"><b>৳1090</b><small>400 gm</small></div></div>
+      </div>
+    </div>
+
+    <!-- SMOKEHOUSE -->
+    <div class="mpanel" data-panel="smoke">
+      <p class="mnote reveal">Копчёное меню — low &amp; slow smokehouse. Every plate served with baked potatoes, pickled veggies &amp; fresh bread.</p>
+      <div class="mgrid">
+        <div class="item reveal"><div class="info"><h6>Говяжья Грудинка / Филе</h6><div class="en">Beef Fillet / Brisket</div><div class="desc">Baked potatoes &amp; pickles.</div></div><div class="pr"><b>৳1090</b><small>300 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Говяжьи Ребрышки</h6><div class="en">Beef Ribs</div><div class="desc">Baked potatoes &amp; pickles.</div></div><div class="pr"><b>৳1190</b><small>400 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Ассорти из Копчёностей</h6><div class="en">Smoked Meat Platter</div><div class="desc">Beef 200g, ¼ chicken, 3 wings, sausage, veg &amp; baked potato.<span class="tag">Sharing</span></div></div><div class="pr"><b>৳1390</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Колбаса</h6><div class="en">Smoked Sausage</div><div class="desc">Baked potatoes &amp; pickles.</div></div><div class="pr"><b>৳890</b><small>250 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Курица</h6><div class="en">Smoked Chicken</div><div class="desc">Half ৳300 · Full ৳600.</div></div><div class="pr"><b>৳390</b><small>6 pcs</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Куриные Крылышки</h6><div class="en">Smoked Chicken Wings</div><div class="desc">With baked potato.</div></div><div class="pr"><b>৳390</b><small>300 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Копчёные Овощи</h6><div class="en">Smoked Vegetables</div><div class="desc">Tomato, eggplant, capsicum &amp; onion.</div></div><div class="pr"><b>৳600</b><small>300 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Копчёная Говядина</h6><div class="en">Whole Smoked Beef</div><div class="desc">Baked potato, pickled veg &amp; bread.<span class="tag">Feast · 1 kg</span></div></div><div class="pr"><b>৳3000</b><small>1000 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Говяжья Рулька «Молоток»</h6><div class="en">Beef Shank</div><div class="desc">Baked potato, pickled veg &amp; bread.</div></div><div class="pr"><b>৳2500</b><small>1000 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Баранина</h6><div class="en">Smoked Lamb</div><div class="desc">Baked potato, pickled veg &amp; bread.</div></div><div class="pr"><b>৳4000</b><small>1000 gm</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Тарелка Мясника «Дружбан»</h6><div class="en">"Druzhban" Butcher's Platter</div><div class="desc">Brisket, ribs, sausage, chicken, wings, veg &amp; bread. The ultimate feast.<span class="tag">2.5 kg · Serves the table</span></div></div><div class="pr"><b>৳6000</b><small>2500 gm</small></div></div>
+      </div>
+    </div>
+
+    <!-- BEVERAGES -->
+    <div class="mpanel" data-panel="drinks">
+      <p class="mnote reveal">Bottled water &amp; soft drinks are priced per MRP on the bottle.</p>
+      <div class="mgrid">
+        <div class="item reveal"><div class="info"><h6>Живой напиток Dr. Углова</h6><div class="en">Dr. Uglov's Live Drink</div></div><div class="pr"><b>৳290</b><small>500 ml</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Свежевыжатый Сок</h6><div class="en">Fresh Juice · 350 ml</div><div class="chips"><span>Orange</span><span>Apple</span><span>Dragon</span><span>Papaya</span><span>Pineapple</span><span>Carrot</span><span>Mango</span><span>Watermelon</span></div></div><div class="pr"><b>Fresh</b><small>350 ml</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Кефир</h6><div class="en">Kefir</div><div class="desc">1000 ml — ৳200.</div></div><div class="pr"><b>৳100</b><small>500 ml</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Айран</h6><div class="en">Airan</div></div><div class="pr"><b>৳100</b><small>500 ml</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Компот</h6><div class="en">Compote</div><div class="desc">1000 ml — ৳200.</div></div><div class="pr"><b>৳100</b><small>500 ml</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Горный Цветочный Чай</h6><div class="en">Mountain Flower Tea</div><div class="desc">Family pot — ৳160.</div></div><div class="pr"><b>৳100</b><small>pot</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Эспрессо</h6><div class="en">Espresso</div><div class="desc">Double — ৳190.</div></div><div class="pr"><b>৳160</b><small>single</small></div></div>
+        <div class="item reveal"><div class="info"><h6>Американо</h6><div class="en">Americano</div></div><div class="pr"><b>৳180</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Макиато</h6><div class="en">Macchiato</div></div><div class="pr"><b>৳210</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Капучино</h6><div class="en">Cappuccino</div></div><div class="pr"><b>৳260</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Латте</h6><div class="en">Latte</div></div><div class="pr"><b>৳260</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Мокка</h6><div class="en">Mocha</div><div class="desc">White or dark.</div></div><div class="pr"><b>৳350</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Тофинат Латте</h6><div class="en">Toffee Nut Latte</div></div><div class="pr"><b>Ask</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Горячий Шоколад</h6><div class="en">Hot Chocolate</div></div><div class="pr"><b>Ask</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Афогато</h6><div class="en">Affogato</div></div><div class="pr"><b>Ask</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Холодный чай Матча</h6><div class="en">Ice Matcha Tea</div><div class="desc">Syrups:</div><div class="chips"><span>Butterscotch</span><span>Caramel</span><span>Vanilla</span><span>Toffee nut</span><span>Coconut</span><span>Hazelnut</span></div></div><div class="pr"><b>Ask</b></div></div>
+        <div class="item reveal"><div class="info"><h6>Дополнительный Сироп</h6><div class="en">Extra Syrup</div></div><div class="pr"><b>Ask</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT + REVIEWS ============ -->
+<section class="section" id="about">
+  <div class="wrap ar-grid">
+    <!-- About -->
+    <div class="about reveal">
+      <div class="eyebrow">About Us</div>
+      <h3>A Place for Good Food<br>and Great Memories</h3>
+      <div class="orn"><span></span><i>✦</i><span></span></div>
+      <p>Пушкин Cafe &amp; Bakery — это уютное место, где традиции встречаются с современным вкусом. Мы предлагаем лучшие блюда русской и европейской кухни, свежую выпечку и ароматный кофе.</p>
+      <div class="about-feats">
+        <div><span class="tick">✓</span> Fresh Ingredients</div>
+        <div><span class="tick">✓</span> Hygienic Kitchen</div>
+        <div><span class="tick">✓</span> Skilled Chefs</div>
+        <div><span class="tick">✓</span> Friendly Service</div>
+      </div>
+      <a href="#menu" class="btn btn-primary">Learn More About Us</a>
+    </div>
+    <!-- Reviews -->
+    <div class="reviews reveal" id="reviews">
+      <div class="eyebrow">What Our Guests Say</div>
+      <h3>Customer Reviews</h3>
+      <div class="orn"><span></span><i>✦</i><span></span></div>
+      <div class="review">
+        <div class="avatar">A</div>
+        <div>
+          <div class="rhead"><b>Alif Mia</b><span class="stars">★★★★★</span><span class="time">6 months ago</span><span class="meal">Dinner</span></div>
+          <q>Just woh — dinner here was unforgettable.</q>
+        </div>
+      </div>
+      <div class="review">
+        <div class="avatar">S</div>
+        <div>
+          <div class="rhead"><b>Shohel Rana</b><span class="stars">★★★★☆</span><span class="time">7 months ago</span></div>
+          <q>Just wow environment. Best restaurant in Rooppur. Food: 5 …</q>
+        </div>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Pushkin+Cafe+Bakery+Ishwardi" target="_blank" rel="noopener" class="btn btn-dark">View All Reviews</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section class="section" id="location" style="padding-top:0">
+  <div class="wrap">
+    <div class="loc-card reveal">
+      <div class="loc-info">
+        <div class="eyebrow">Visit Us</div>
+        <h3>Find Our Location</h3>
+        <div class="loc-row"><div class="lico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 1114 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div class="v">Biswas Market, In front of Green City,<small>Notun Hat More, Ishwardi, Pabna 6620</small></div></div>
+        <div class="loc-row"><div class="lico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8 9.6a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg></div><div class="v"><a href="tel:01313721875">01313-721875</a><small>Call ahead for platters &amp; large tables</small></div></div>
+        <div class="loc-row"><div class="lico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="v">Open · Closes 10 PM<small>Open daily · busiest Saturday evenings</small></div></div>
+        <div class="loc-row"><div class="lico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9"/></svg></div><div class="v">2,000৳+ per person<small>Rated 4.2 ★ on Google (10 reviews)</small></div></div>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0022 12z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://wa.me/8801313721875" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.5A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6a9 9 0 01-3.8-3.4c-.3-.4-.7-1.1-.7-2s.5-1.3.7-1.5c.2-.2.4-.3.6-.3h.4c.2 0 .3 0 .5.4l.6 1.5c0 .2.1.3 0 .5l-.3.5-.3.3c-.1.1-.2.3-.1.5a6.7 6.7 0 003 2.6c.3.1.5.1.6-.1l.6-.8c.2-.2.3-.2.5-.1l1.5.7c.2.1.4.2.4.3.1.2.1.6 0 .8z"/></svg></a>
+        </div>
+      </div>
+      <div class="loc-map">
+        <iframe title="Pushkin Cafe & Bakery location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=33H9%2B9V+Chor+Sahapur+Ishwardi+Pabna&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-col">
+      <div class="foot-brand">
+        <img src="assets/logo.png" alt="Pushkin logo" class="mark" />
+        <span><b>Пушкин – Pushkin</b><span>Cafe &amp; Bakery</span></span>
+      </div>
+      <p>A taste of tradition, made with love.</p>
+      <p class="ru">Спасибо, что выбираете нас!</p>
+    </div>
+    <div class="foot-col">
+      <h6>Quick Links</h6>
+      <a href="#top">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About Us</a>
+      <a href="#specials">Gallery</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+    <div class="foot-col">
+      <h6>Contact Us</h6>
+      <a href="tel:01313721875"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8 9.6a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg>01313-721875</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Pushkin+Cafe+Bakery+Ishwardi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 1114 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Biswas Market, In front of Green City, Notun Hat More, Ishwardi, Pabna 6620</a>
+      <a href="#location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open · Closes 10 PM</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="wrap">
+      <span>© 2025 Пушкин – Pushkin Cafe &amp; Bakery. All rights reserved.</span>
+      <span class="dev-credit">Designed with
+        <svg class="heart" width="15" height="15" viewBox="0 0 24 24" fill="#e0396b"><path d="M12 21s-7-4.6-9.5-9C1 9 2.5 5.5 6 5.5c2 0 3.2 1.2 4 2.4.8-1.2 2-2.4 4-2.4 3.5 0 5 3.5 3.5 6.5C19 16.4 12 21 12 21z"/></svg>
+        by <b>Authcoder Bangladesh</b>
+        <a class="mailbtn" href="mailto:zascse.bd@gmail.com" aria-label="Email Authcoder Bangladesh" title="zascse.bd@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+        </a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOTION / INTERACTIONS ============ -->
+<script type="module">
+  document.body.classList.remove('js-off');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // header + progress
+  const header = document.getElementById('header');
+  const progress = document.getElementById('progress');
+  const sections = [...document.querySelectorAll('section[id], [id="top"]')];
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const onScroll = () => {
+    header.classList.toggle('scrolled', scrollY > 40);
+    const h = document.documentElement;
+    progress.style.transform = `scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`;
+  };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // active nav link on scroll
+  const spy = new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){
+      const id = e.target.id;
+      links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+id));
+    }});
+  },{rootMargin:'-45% 0px -50% 0px'});
+  ['top','menu','about','reviews','specials','location'].forEach(id=>{const el=document.getElementById(id); if(el) spy.observe(el);});
+
+  // mobile menu
+  const burger = document.getElementById('burger'), mnav = document.getElementById('mnav');
+  burger.addEventListener('click',()=>{ const o=mnav.classList.toggle('open'); burger.classList.toggle('open',o); document.body.style.overflow=o?'hidden':''; });
+  mnav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ mnav.classList.remove('open'); burger.classList.remove('open'); document.body.style.overflow=''; }));
+
+  // menu tabs
+  const mtabs=[...document.querySelectorAll('.mtab')], mpanels=[...document.querySelectorAll('.mpanel')];
+  const showTab=(key)=>{ mtabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===key)); mpanels.forEach(p=>p.classList.toggle('show',p.dataset.panel===key)); };
+  mtabs.forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+  // category cards -> jump to menu tab
+  document.querySelectorAll('.cat').forEach(c=>c.addEventListener('click',()=>{
+    showTab(c.dataset.go);
+    document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+  }));
+
+  // carousel
+  const caro=document.getElementById('caro'), dotsBox=document.getElementById('dots');
+  const cards=[...caro.children];
+  const step=()=>cards[0].getBoundingClientRect().width+20;
+  cards.forEach((_,i)=>{ const d=document.createElement('i'); if(!i){d.classList.add('on');} d.addEventListener('click',()=>caro.scrollTo({left:step()*i,behavior:'smooth'})); dotsBox.appendChild(d); });
+  const dots=[...dotsBox.children];
+  document.getElementById('caroPrev').addEventListener('click',()=>caro.scrollBy({left:-step(),behavior:'smooth'}));
+  document.getElementById('caroNext').addEventListener('click',()=>caro.scrollBy({left:step(),behavior:'smooth'}));
+  caro.addEventListener('scroll',()=>{ const idx=Math.round(caro.scrollLeft/step()); dots.forEach((d,i)=>d.classList.toggle('on',i===idx)); },{passive:true});
+
+  // ---- Framer Motion (vanilla) with graceful fallback ----
+  const showAll=()=>document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1;el.style.transform='none';});
+  if(reduce){ showAll(); }
+  else{
+    try{
+      const {animate,inView,stagger,scroll}=await import('https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm');
+      animate('[data-hero]',{opacity:[0,1],y:[36,0]},{duration:.9,delay:stagger(.12),ease:[0.22,1,0.36,1]});
+      document.querySelectorAll('.reveal:not([data-hero])').forEach(el=>{
+        inView(el,()=>{ animate(el,{opacity:[0,1],y:[30,0]},{duration:.7,ease:[0.22,1,0.36,1]}); },{amount:.15,margin:'0px 0px -60px 0px'});
+      });
+      // parallax on hero photo
+      const hp=document.querySelector('.hero-photo img');
+      if(hp) scroll(animate(hp,{y:[0,90],scale:[1,1.08]},{ease:'linear'}),{target:document.querySelector('.hero'),offset:['start start','end start']});
+    }catch(err){
+      console.warn('Motion unavailable, CSS fallback:',err);
+      const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.transition='opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)';e.target.style.opacity=1;e.target.style.transform='none';io.unobserve(e.target);}});},{threshold:.12});
+      document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    }
+  }
+  setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>{ if(getComputedStyle(el).opacity==='0'){el.style.opacity=1;el.style.transform='none';} }),2600);
+</script>
+</body>
+</html>
